@@ -98,7 +98,6 @@ body {
 .sem-title {
   font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
   color: #a5b4fc;
   margin: 14px 0 6px;
 }
@@ -486,7 +485,7 @@ main.dragging { outline: 3px dashed var(--accent); outline-offset: -10px; }
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
-  z-index: 50;
+  z-index: 90;
 }
 .toast.show { opacity: 1; }
 
@@ -498,3 +497,132 @@ main.dragging { outline: 3px dashed var(--accent); outline-offset: -10px; }
   #printArea { display: block !important; padding: 10mm; }
   #printArea .md code, #printArea .md pre { background: #f3f4f6; }
 }
+
+/* ================= Floating + button, pop-up form, Back, danger zone ================= */
+.fab {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  font-size: 34px;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  z-index: 40;
+  transition: transform 0.15s;
+}
+.fab:hover:not(:disabled) {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+.fab-menu {
+  position: fixed;
+  right: 30px;
+  bottom: 104px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+.fab-item {
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-card {
+  width: 440px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.modal-title { margin: 0 0 14px; font-size: 20px; }
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.form-row { display: flex; flex-direction: column; gap: 4px; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.modal-card input, .modal-card select { width: 100%; }
+.modal-card > .muted { margin: 0 0 12px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* Back button (highlighted) */
+.back-btn { font-weight: 700; padding: 8px 18px; }
+
+/* Delete-course area inside Course Info */
+.danger-zone {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.danger-zone h4 { margin: 0 0 4px; color: var(--danger); }
+.danger-zone .muted { margin: 0 0 10px; }
+button.danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+button.danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+button.danger.armed { background: var(--danger); color: #fff; }
+
+/* ================= App logo ================= */
+.splash-logo-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: pop 0.8s ease;
+}
+.brand h2 { display: flex; align-items: center; gap: 10px; }
+.brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+.hero-logo {
+  width: 104px;
+  height: 104px;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.35);
+}
+
+/* ================= Perfectly centred + button ================= */
+.fab { font-size: 0; line-height: 0; }
+.fab::before, .fab::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #fff;
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+}
+.fab::before { width: 26px; height: 4px; }
+.fab::after { width: 4px; height: 26px; }
+.fab:active:not(:disabled) { transform: scale(0.95); }
+
+/* ================= Empty state with add buttons ================= */
+.empty-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.empty-inner p { margin: 0; }
+.empty-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.box-add { display: flex; justify-content: center; margin-top: 6px; }
